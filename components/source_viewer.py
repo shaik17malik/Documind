@@ -3,7 +3,16 @@ import streamlit as st
 
 def render_source_viewer() -> None:
     """Render the dedicated Source References inspector for the latest answer."""
-    st.title("Source References")
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">RETRIEVAL EVIDENCE</div>
+          <h1>Source explorer</h1>
+          <p>Inspect the passages retrieved for your latest question and review the semantic, keyword, and hybrid relevance scores.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     citations = st.session_state.get("last_citations", [])
 
     if not citations:
