@@ -1,38 +1,102 @@
+import html
+
 import streamlit as st
 
 from core.document_loader import DocumentLoadError
 from core.document_processor import DocumentProcessor
 
 
+def _format_size(size_bytes: int) -> str:
+    size = float(size_bytes or 0)
+    if size >= 1024 * 1024:
+        return f"{size / (1024 * 1024):.1f} MB"
+    return f"{max(1, round(size / 1024))} KB"
+
+
 def render_upload_section(processor: DocumentProcessor) -> None:
-    """Render the paperless document intake and indexing workflow."""
-    st.markdown('<div class="dm-eyebrow">BUILD YOUR KNOWLEDGE BASE</div>', unsafe_allow_html=True)
-    st.title("Upload documents")
-    st.markdown('<div class="dm-subtitle">Add PDF and Word documents. DocuMind extracts the content, creates searchable chunks, and indexes them for retrieval.</div>', unsafe_allow_html=True)
+    """Render a clear, guided document upload and indexing experience."""
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">BUILD YOUR KNOWLEDGE BASE</div>
+          <h1>Upload documents</h1>
+          <p>Add your PDF and Word files. DocuMind extracts their content, creates searchable chunks,
+          and prepares them for evidence-backed answers.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     with st.container(border=True):
-        st.markdown('<div style="font-size:1.1rem;font-weight:750;color:#183532;margin-bottom:.25rem">📤 Add files to your workspace</div><div class="dm-muted">Supported formats: PDF and DOCX · You can select multiple files at once.</div>', unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div style="display:flex;align-items:center;gap:13px;margin-bottom:.45rem">
+              <div class="dm-icon-tile" style="margin:0">⬆</div>
+              <div>
+                <div class="dm-doc-title" style="font-size:1.08rem">Add files to your workspace</div>
+                <div class="dm-muted">Select one or more files to build your searchable library.</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         uploaded_files = st.file_uploader(
-            "Choose files",
+            "Select PDF or DOCX files",
             type=["pdf", "docx"],
             accept_multiple_files=True,
-            help="Upload PDF or DOCX documents. Duplicate files are automatically detected.",
+            help="PDF and DOCX files are supported. You can select multiple files at once.",
         )
-        st.caption("Documents are processed into text chunks and indexed with FAISS semantic search and BM25 keyword search.")
+        st.markdown(
+            """
+            <div class="dm-muted" style="margin-top:.25rem">
+              <strong style="color:#405B52">Supported formats:</strong> PDF and DOCX
+              <span style="padding:0 .4rem">•</span>
+              <strong style="color:#405B52">Processing:</strong> Text extraction, chunking, FAISS and BM25 indexing
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     if uploaded_files:
-        st.markdown(f"**{len(uploaded_files)} file(s) selected**")
+        st.markdown(
+            f'<div class="dm-section-title" style="margin-top:1.35rem">{len(uploaded_files)} file(s) ready to process</div>',
+            unsafe_allow_html=True,
+        )
         for item in uploaded_files:
-            st.caption(f"📄 {item.name} · {item.size / 1024:.0f} KB")
-        if st.button("Process and index files", type="primary", use_container_width=True):
+            safe_name = html.escape(item.name)
+            suffix = item.name.rsplit(".", 1)[-1].upper() if "." in item.name else "FILE"
+            with st.container(border=True):
+                file_col, size_col = st.columns([5, 1])
+                with file_col:
+                    st.markdown(
+                        f"""
+                        <div style="display:flex;align-items:center;gap:12px">
+                          <div class="dm-icon-tile" style="margin:0">{'📕' if suffix == 'PDF' else '📘'}</div>
+                          <div>
+                            <div class="dm-doc-title">{safe_name}</div>
+                            <div class="dm-muted">{suffix} document</div>
+                          </div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                with size_col:
+                    st.markdown(
+                        f'<div style="text-align:right;padding-top:.45rem;color:#52675F;font-weight:700">{_format_size(item.size)}</div>',
+                        unsafe_allow_html=True,
+                    )
+
+        if st.button("Process and index documents", type="primary", use_container_width=True):
             progress_bar = st.progress(0.0)
             status_text = st.empty()
             success_count = 0
+            failures = []
+
             for idx, uploaded in enumerate(uploaded_files):
-                file_bytes = uploaded.read()
+                file_bytes = uploaded.getvalue()
 
                 def _cb(msg: str, frac: float) -> None:
-                    overall = (idx + frac) / len(uploaded_files)
+                    overall = (idx + frac) / max(1, len(uploaded_files))
                     progress_bar.progress(min(1.0, overall))
                     status_text.info(msg)
 
@@ -44,14 +108,32 @@ def render_upload_section(processor: DocumentProcessor) -> None:
                         chunk_overlap=st.session_state.get("chunk_overlap", 150),
                         progress_callback=_cb,
                     )
-                    pages_info = f"{record['total_pages']} pages" if record["total_pages"] is not None else "Word document"
-                    st.success(f"{record['doc_name']} indexed · {pages_info} · {record['chunk_count']} chunks")
+                    pages_info = (
+                        f"{record['total_pages']} pages"
+                        if record["total_pages"] is not None
+                        else "Word document"
+                    )
+                    st.success(
+                        f"{record['doc_name']} indexed · {pages_info} · "
+                        f"{record['chunk_count']} searchable chunks"
+                    )
                     success_count += 1
                 except DocumentLoadError as exc:
-                    st.error(f"{uploaded.name}: {exc}")
+                    failures.append(f"{uploaded.name}: {exc}")
                 except Exception as exc:
-                    st.error(f"Unexpected error processing {uploaded.name}: {exc}")
+                    failures.append(f"{uploaded.name}: {exc}")
+
             progress_bar.progress(1.0)
-            status_text.success(f"Completed: {success_count} of {len(uploaded_files)} file(s) indexed.")
-            st.session_state["last_status"] = f"Indexed {success_count}/{len(uploaded_files)} uploaded file(s)."
-            st.rerun()
+            if failures:
+                for failure in failures:
+                    st.error(failure)
+
+            st.session_state["last_status"] = (
+                f"Indexed {success_count}/{len(uploaded_files)} uploaded file(s)."
+            )
+            status_text.success(
+                f"Completed: {success_count} of {len(uploaded_files)} file(s) indexed."
+            )
+            if success_count:
+                st.session_state["current_page"] = "Document Library"
+                st.rerun()
