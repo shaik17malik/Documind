@@ -26,7 +26,7 @@ def _format_date(value: str) -> str:
         return "—"
 
 
-def _render_rows(rows: list[dict], processor: DocumentProcessor) -> None:
+def _render_rows(rows: list[dict], processor: DocumentProcessor, key_prefix: str) -> None:
     if not rows:
         st.markdown(
             """
@@ -82,7 +82,7 @@ def _render_rows(rows: list[dict], processor: DocumentProcessor) -> None:
         with c_updated:
             st.markdown(f"<div class='dm-table-cell'>{_format_date(doc.get('uploaded_at', ''))}</div>", unsafe_allow_html=True)
         with c_action:
-            if st.button("Delete", key=f"delete_doc_{doc['doc_id']}", use_container_width=True):
+            if st.button("Delete", key=f"delete_doc_{key_prefix}_{doc[\'doc_id\']}", use_container_width=True):
                 processor.delete_document(doc["doc_id"])
                 st.session_state["last_status"] = f"Deleted {doc.get('doc_name', 'document')}."
                 st.rerun()
@@ -151,11 +151,11 @@ def render_document_library(processor: DocumentProcessor) -> None:
     with st.container(border=True):
         tab_all, tab_indexed, tab_review = st.tabs(["All content", "Indexed", "Needs review"])
         with tab_all:
-            _render_rows(docs, processor)
+            _render_rows(docs, processor, 'all')
         with tab_indexed:
-            _render_rows(indexed, processor)
+            _render_rows(indexed, processor, 'indexed')
         with tab_review:
-            _render_rows(review, processor)
+            _render_rows(review, processor, 'review')
 
     if not docs:
         if st.button("＋  Add documents", key="dm_library_upload", type="primary"):
