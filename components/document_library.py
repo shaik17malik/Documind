@@ -11,9 +11,16 @@ def _format_size(size_bytes: int) -> str:
 
 def render_document_library(processor: DocumentProcessor) -> None:
     """Render the document vault with clean, warm document cards."""
-    st.markdown('<div class="dm-eyebrow">YOUR KNOWLEDGE BASE</div>', unsafe_allow_html=True)
-    st.title("Document vault")
-    st.markdown('<div class="dm-subtitle">Manage your files, check indexing status, and keep your knowledge base organized.</div>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">YOUR KNOWLEDGE BASE</div>
+          <h1>Document vault</h1>
+          <p>Manage your files, check indexing status, and keep your searchable knowledge base organized.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     docs = processor.list_documents()
     indexed = sum(1 for d in docs if str(d.get("status", "")).lower() == "indexed")
     a, b, c = st.columns(3)
