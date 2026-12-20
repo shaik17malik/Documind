@@ -100,9 +100,9 @@ def render_sidebar(doc_count: int, chunk_count: int, llm_status: tuple[bool, str
         c2.metric("Indexed chunks", chunk_count)
         ok, msg = llm_status
         if ok:
-            st.success(f"AI provider ready · {msg}", icon="✓")
+            st.success(f"AI provider ready · {msg}")
         else:
-            st.info(f"AI provider · {msg}", icon="ⓘ")
+            st.info(f"AI provider · {msg}")
         if st.session_state.get("authenticated") and st.session_state.get("auth_enabled"):
             if st.button("↪  Sign out", use_container_width=True):
                 st.session_state["authenticated"] = False
