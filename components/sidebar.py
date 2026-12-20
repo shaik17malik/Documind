@@ -255,6 +255,12 @@ def _inject_workspace_styles() -> None:
         [data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {
           color: #687B73 !important;
         }
+        [data-testid="stFileUploaderDropzoneInstructions"],
+        [data-testid="stFileUploaderDropzoneInstructions"] div,
+        [data-testid="stFileUploaderDropzoneInstructions"] span,
+        [data-testid="stFileUploader"] label {
+          color: #526A60 !important;
+        }
         [data-testid="stExpander"] {
           border: 1px solid var(--dm-border);
           border-radius: 13px;
