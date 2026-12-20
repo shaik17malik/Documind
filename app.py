@@ -38,7 +38,7 @@ from components.upload_section import render_upload_section
 
 st.set_page_config(
     page_title="DocuMind | Document Intelligence",
-    page_icon="DM",
+    page_icon="📄",
     layout="wide",
     initial_sidebar_state="expanded",
 )
