@@ -224,6 +224,9 @@ def _inject_workspace_styles() -> None:
           color:#60718C !important;
         }
         [data-testid="stExpander"] { border:1px solid #E5EAF3; border-radius:12px; background:#FFFFFF; }
+        [data-testid="stTabs"] [role="tablist"] { border-bottom:1px solid #E9EEF6; gap:1rem; }
+        [data-testid="stTabs"] button[role="tab"] { color:#71809A !important; font-size:.78rem; font-weight:650; padding:.6rem .45rem; }
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"] { color:#245FC9 !important; border-bottom:2px solid #2B6DE1 !important; }
         [data-testid="stChatMessage"] {
           border:1px solid #E5EAF3; border-radius:15px; background:#FFFFFF;
           padding:.85rem 1rem; margin-bottom:.6rem;
