@@ -11,6 +11,8 @@ def _open_page(page: str) -> None:
 
 def _format_size(size_bytes: int) -> str:
     size = float(size_bytes or 0)
+    if size <= 0:
+        return "0 B"
     if size >= 1024 ** 3:
         return f"{size / (1024 ** 3):.1f} GB"
     if size >= 1024 ** 2:
