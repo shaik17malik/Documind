@@ -9,7 +9,16 @@ def render_monitoring(
     last_status: str,
 ) -> None:
     """Render real-time CPU, RAM, and RAG pipeline telemetry."""
-    st.title("System Monitoring")
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">WORKSPACE HEALTH</div>
+          <h1>System insights</h1>
+          <p>Review application resource usage, document indexing totals, and the latest retrieval and answer-generation performance.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     cpu_pct = psutil.cpu_percent(interval=0.2)
     mem = psutil.virtual_memory()
