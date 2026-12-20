@@ -4,34 +4,34 @@ import streamlit as st
 
 
 NAV_ITEMS = [
-    ("Dashboard", "⌂", "Overview"),
+    ("Dashboard", "▦", "Dashboard"),
     ("Upload Documents", "＋", "Upload documents"),
-    ("Document Library", "▤", "Document vault"),
-    ("AI Chat Assistant", "✦", "AI workspace"),
-    ("Source References", "⌕", "Source explorer"),
-    ("Chat History", "◷", "Conversation history"),
-    ("System Monitoring", "▥", "System insights"),
+    ("Document Library", "▤", "Knowledge Base"),
+    ("AI Chat Assistant", "✦", "AI Workspace"),
+    ("Source References", "⌕", "Source Explorer"),
+    ("Chat History", "◷", "Conversation History"),
+    ("System Monitoring", "◫", "Analytics"),
     ("Settings / About", "⚙", "Settings"),
 ]
 
 
 def _inject_workspace_styles() -> None:
-    """Apply one high-contrast visual system to every DocuMind page."""
+    """Apply the DocuMind enterprise knowledge-base design system."""
     st.markdown(
         """
         <style>
         :root {
-          --dm-bg: #F4F7F5;
+          --dm-bg: #F3F6FD;
           --dm-surface: #FFFFFF;
-          --dm-surface-soft: #F8FBF9;
-          --dm-teal: #147D73;
-          --dm-teal-dark: #0D655D;
-          --dm-teal-soft: #E6F3EF;
-          --dm-ink: #173A35;
-          --dm-text: #405650;
-          --dm-muted: #71827C;
-          --dm-border: #DDE8E3;
-          --dm-shadow: 0 8px 28px rgba(22, 59, 50, .055);
+          --dm-surface-soft: #F8FAFF;
+          --dm-blue: #2563EB;
+          --dm-blue-dark: #174BB8;
+          --dm-blue-soft: #EAF1FF;
+          --dm-ink: #17243C;
+          --dm-text: #4D5D75;
+          --dm-muted: #7A879B;
+          --dm-border: #E5EAF3;
+          --dm-shadow: 0 7px 24px rgba(36, 66, 122, .055);
         }
 
         html, body, [class*="css"] {
@@ -41,260 +41,209 @@ def _inject_workspace_styles() -> None:
           background: var(--dm-bg);
           color: var(--dm-ink);
         }
-        [data-testid="stHeader"] {
-          background: rgba(244, 247, 245, .94);
-        }
+        [data-testid="stHeader"] { background: rgba(243, 246, 253, .96); }
         [data-testid="stMainBlockContainer"] {
-          max-width: 1360px;
-          padding: 2.1rem 2.35rem 3.5rem;
+          max-width: 1540px;
+          padding: 1.15rem 1.55rem 2.8rem;
         }
         #MainMenu { visibility: hidden; }
         footer { visibility: hidden; }
 
         h1, h2, h3, h4 {
           color: var(--dm-ink) !important;
-          letter-spacing: -.035em;
+          letter-spacing: -.03em;
         }
-        h1 { font-size: clamp(2rem, 3vw, 2.65rem) !important; font-weight: 800 !important; }
+        h1 { font-size: clamp(1.8rem, 2.55vw, 2.35rem) !important; font-weight: 780 !important; }
         h2 { font-weight: 760 !important; }
-        p, label, [data-testid="stCaptionContainer"] {
-          color: var(--dm-text);
-        }
+        p { color: var(--dm-text); }
+        [data-testid="stCaptionContainer"] { color: var(--dm-muted); }
+
         .dm-eyebrow {
-          color: #147D73 !important;
+          color: #4779D5 !important;
           text-transform: uppercase;
-          font-size: .72rem;
+          font-size: .69rem;
           font-weight: 850;
-          letter-spacing: .14em;
-          margin: 0 0 .6rem;
+          letter-spacing: .13em;
+          margin: 0 0 .45rem;
         }
-        .dm-subtitle {
-          color: #64766F !important;
-          font-size: 1rem;
-          line-height: 1.7;
-          max-width: 900px;
-          margin-bottom: 1.1rem;
+        .dm-page-header { margin: .15rem 0 1.05rem; }
+        .dm-page-header h1 { margin: 0 0 .3rem; }
+        .dm-page-header p {
+          color: #74829A !important;
+          font-size: .9rem;
+          line-height: 1.55;
+          margin: 0;
         }
-        .dm-page-header { margin: 0 0 1.3rem; }
-        .dm-page-header h1 { margin: 0 0 .45rem; }
-        .dm-page-header p { margin: 0; color: var(--dm-muted); line-height: 1.65; }
-        .dm-hero {
-          background: linear-gradient(112deg, #FFFFFF 0%, #EDF7F3 100%);
-          border: 1px solid var(--dm-border);
-          border-radius: 22px;
-          padding: 1.7rem 1.9rem;
-          margin: .2rem 0 1.5rem;
-          box-shadow: var(--dm-shadow);
+        .dm-subtitle { color: #74829A !important; font-size: .9rem; line-height: 1.55; }
+        .dm-section-title {
+          color: var(--dm-ink);
+          font-size: .98rem;
+          font-weight: 780;
+          margin: .25rem 0 .65rem;
         }
-        .dm-hero h1 { margin: .35rem 0 .55rem; font-size: clamp(1.8rem, 3vw, 2.45rem) !important; }
+        .dm-doc-title { color: var(--dm-ink); font-size: .87rem; font-weight: 720; overflow-wrap: anywhere; }
+        .dm-muted { color: #7A879B !important; font-size: .75rem; line-height: 1.45; }
         .dm-pill {
           display: inline-flex;
           align-items: center;
           border-radius: 999px;
-          padding: .34rem .7rem;
-          background: var(--dm-teal-soft);
-          color: var(--dm-teal-dark) !important;
-          font-size: .74rem;
-          font-weight: 800;
+          padding: .25rem .55rem;
+          background: #EAF1FF;
+          color: #2459BE !important;
+          font-size: .68rem;
+          font-weight: 780;
         }
-        .dm-section-title {
-          color: var(--dm-ink);
-          font-size: 1.04rem;
-          font-weight: 800;
-          margin: .7rem 0 .8rem;
+        .dm-type-pill {
+          display: inline-block; border-radius: 6px; padding: .18rem .38rem;
+          color: #315FAF; background: #EEF4FF; font-size: .66rem; font-weight: 760;
         }
-        .dm-doc-title { color: var(--dm-ink); font-size: .98rem; font-weight: 750; overflow-wrap: anywhere; }
-        .dm-muted { color: #71827C !important; font-size: .84rem; line-height: 1.55; }
         .dm-icon-tile {
-          display: inline-flex;
-          width: 42px; height: 42px;
+          display: inline-flex; width: 36px; height: 36px;
           align-items: center; justify-content: center;
-          background: var(--dm-teal-soft);
-          color: var(--dm-teal-dark);
-          border-radius: 13px;
-          font-size: 1.2rem;
-          margin-bottom: .5rem;
+          background: #EDF3FF; color: #2E64C4;
+          border-radius: 11px; font-size: 1.02rem; flex: 0 0 36px;
         }
 
-        /* Sidebar: use real buttons rather than Streamlit radio dots. */
+        /* Sidebar inspired by the supplied enterprise knowledge-base reference. */
         [data-testid="stSidebar"] {
           background: #FFFFFF !important;
-          border-right: 1px solid var(--dm-border);
-          min-width: 286px !important;
-          max-width: 286px !important;
+          border-right: 1px solid #E8EDF6;
+          min-width: 268px !important;
+          max-width: 268px !important;
         }
-        [data-testid="stSidebar"] > div:first-child { padding-top: 1.35rem; }
+        [data-testid="stSidebar"] > div:first-child { padding-top: 1.05rem; }
         [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: var(--dm-muted); }
-        [data-testid="stSidebar"] [data-testid="stButton"] { margin: 0 0 .34rem; }
+        [data-testid="stSidebar"] [data-testid="stButton"] { margin: 0 0 .24rem; }
         [data-testid="stSidebar"] [data-testid="stButton"] button {
-          width: 100%;
-          min-height: 2.72rem;
-          justify-content: flex-start !important;
-          text-align: left !important;
-          padding: .55rem .8rem;
-          border-radius: 11px;
-          border: 1px solid transparent;
-          background: transparent;
-          color: #52645E;
-          font-size: .91rem;
-          font-weight: 620;
-          box-shadow: none;
+          width: 100%; min-height: 2.55rem;
+          justify-content: flex-start !important; text-align: left !important;
+          padding: .48rem .75rem; border-radius: 10px;
+          border: 1px solid transparent; background: transparent;
+          color: #48566D; font-size: .86rem; font-weight: 620; box-shadow: none;
         }
         [data-testid="stSidebar"] [data-testid="stButton"] button:hover {
-          background: #F1F7F4;
-          border-color: #E3EEE9;
-          color: var(--dm-teal-dark);
+          background: #F4F7FF; border-color: #E7EDFA; color: #245EC8;
         }
         [data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] {
-          background: #E6F3EF !important;
-          border-color: #D7EAE3 !important;
-          color: #0D655D !important;
-          font-weight: 800 !important;
+          background: #EAF1FF !important; border-color: #DFE9FF !important;
+          color: #1F55B5 !important; font-weight: 790 !important;
         }
-        .dm-sidebar-brand {
-          display: flex; align-items: center; gap: 12px;
-          padding: .15rem .1rem .25rem;
-        }
+        .dm-sidebar-brand { display:flex; align-items:center; gap:10px; padding:.25rem .05rem .55rem; }
         .dm-sidebar-logo {
-          display: grid; place-items: center;
-          width: 46px; height: 46px; flex: 0 0 46px;
-          border-radius: 14px; background: #E6F3EF; font-size: 23px;
+          display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px;
+          border-radius:13px; background:linear-gradient(145deg,#DDF0FF,#EAEAFF);
+          color:#2464D5; font-size:21px; font-weight:850;
         }
-        .dm-sidebar-name { color: #173A35; font-size: 1.25rem; font-weight: 850; line-height: 1.1; }
-        .dm-sidebar-sub { color: #7A8983; font-size: .70rem; margin-top: 5px; }
-        .dm-sidebar-divider { height: 1px; background: #E5ECE8; margin: 1rem 0; }
-        .dm-sidebar-label { color: #82918B; font-size: .68rem; font-weight: 850; letter-spacing: .12em; margin: .1rem 0 .7rem; }
-        .dm-sidebar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-        .dm-sidebar-stat {
-          border: 1px solid #E2EBE7; border-radius: 14px;
-          padding: .85rem .75rem; background: #FFFFFF;
+        .dm-sidebar-name { color:#18263F; font-size:1.1rem; font-weight:850; line-height:1.05; letter-spacing:-.02em; }
+        .dm-sidebar-sub { color:#8591A4; font-size:.66rem; margin-top:4px; }
+        .dm-sidebar-divider { height:1px; background:#E8EDF5; margin:.8rem 0; }
+        .dm-sidebar-label { color:#9AA5B5; font-size:.63rem; font-weight:850; letter-spacing:.12em; margin:.1rem 0 .55rem; }
+        .dm-copilot-card {
+          border:1px solid #E6ECF6; border-radius:14px; padding:.85rem .8rem;
+          background:linear-gradient(145deg,#F8FAFF,#F1F5FF); margin-top:.9rem;
         }
-        .dm-sidebar-stat-label { color: #778781; font-size: .72rem; line-height: 1.3; }
-        .dm-sidebar-stat-value { color: #173A35; font-size: 1.55rem; line-height: 1.2; font-weight: 850; margin-top: .28rem; }
-        .dm-provider {
-          margin-top: .85rem; padding: .75rem .8rem;
-          border-radius: 12px; background: #F4F8F6;
-          border: 1px solid #E5ECE8; color: #51645D;
-          font-size: .76rem; line-height: 1.45;
+        .dm-copilot-title { color:#1F3151; font-weight:780; font-size:.82rem; margin-bottom:.28rem; }
+        .dm-copilot-copy { color:#78869B; font-size:.69rem; line-height:1.45; }
+        .dm-user-footer {
+          border-top:1px solid #EBEFF6; margin-top:1rem; padding:.85rem .1rem .1rem;
+          display:flex; align-items:center; gap:9px;
         }
-        .dm-provider strong { color: #24463E; }
-        .dm-provider-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: #D69A3B; }
-        .dm-provider-dot.ok { background: #269A70; }
+        .dm-user-avatar {
+          width:34px; height:34px; border-radius:50%; background:#E4ECFB;
+          display:grid; place-items:center; color:#315BA8; font-size:.72rem; font-weight:850;
+        }
+        .dm-user-name { color:#27364E; font-weight:750; font-size:.75rem; }
+        .dm-user-role { color:#8995A8; font-size:.65rem; margin-top:2px; }
 
-        /* Cards, metrics, forms and controls. */
-        [data-testid="stVerticalBlockBorderWrapper"] {
-          background: #FFFFFF;
-          border: 1px solid var(--dm-border) !important;
-          border-radius: 17px !important;
-          box-shadow: 0 3px 16px rgba(20, 65, 56, .035);
+        /* Global top search/action strip. */
+        .dm-topbar-spacer { height:.1rem; }
+        [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] input {
+          border:1px solid #E5EAF3 !important; border-radius:11px !important;
+          background:#FFFFFF !important; color:#233550 !important;
+          min-height:2.55rem;
         }
-        [data-testid="stMetric"] {
-          background: #FFFFFF;
-          border: 1px solid var(--dm-border);
-          border-radius: 15px;
-          padding: 1rem 1.05rem;
-          box-shadow: 0 3px 14px rgba(20,65,56,.035);
-        }
-        [data-testid="stMetricLabel"] { color: #74847D !important; }
-        [data-testid="stMetricValue"] { color: #173A35 !important; font-weight: 820; }
-        .stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] button {
-          min-height: 2.55rem;
-          border-radius: 11px;
-          border: 1px solid #DCE8E2;
-          color: #31564D;
-          font-weight: 700;
-          background: #FFFFFF;
+        [data-testid="stTextInput"] input::placeholder { color:#9AA5B5 !important; }
+        [data-testid="stTextInput"] label,
+        [data-testid="stSelectbox"] label,
+        [data-testid="stMultiSelect"] label,
+        [data-testid="stTextArea"] label { color:#56657C !important; font-weight:650; }
+        .stButton > button, .stDownloadButton > button,
+        [data-testid="stFormSubmitButton"] button {
+          min-height:2.45rem; border-radius:10px;
+          border:1px solid #E0E7F2; color:#40536F; font-weight:700; background:#FFFFFF;
         }
         .stButton > button:hover, .stDownloadButton > button:hover {
-          border-color: #A8CFC1;
-          color: #0D655D;
-          background: #F5FAF7;
+          border-color:#B6CBF5; color:#1F5BC6; background:#F7F9FF;
         }
-        .stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {
-          background: #147D73 !important;
-          border-color: #147D73 !important;
-          color: #FFFFFF !important;
+        .stButton > button[kind="primary"],
+        [data-testid="stFormSubmitButton"] button[kind="primary"] {
+          background:#2563EB !important; border-color:#2563EB !important; color:#FFFFFF !important;
         }
-        .stButton > button[kind="primary"]:hover, [data-testid="stFormSubmitButton"] button[kind="primary"]:hover {
-          background: #0D655D !important;
-          border-color: #0D655D !important;
+        .stButton > button[kind="primary"]:hover,
+        [data-testid="stFormSubmitButton"] button[kind="primary"]:hover {
+          background:#174BB8 !important; border-color:#174BB8 !important;
         }
-        [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
-        [data-testid="stNumberInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-        [data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
-          border-radius: 10px !important;
-          border-color: #D9E5DF !important;
-          background: #FFFFFF !important;
-          color: #203F38 !important;
+        [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+        [data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
+        [data-testid="stTextArea"] textarea {
+          border-radius:10px !important; border-color:#E0E7F2 !important;
+          background:#FFFFFF !important; color:#243650 !important;
         }
-        [data-testid="stTextInput"] label, [data-testid="stTextArea"] label,
-        [data-testid="stSelectbox"] label, [data-testid="stMultiSelect"] label {
-          color: #435B53 !important;
-          font-weight: 650;
+
+        /* White cards, KPI tiles and table surfaces. */
+        [data-testid="stVerticalBlockBorderWrapper"] {
+          background:#FFFFFF; border:1px solid #E7ECF4 !important;
+          border-radius:15px !important; box-shadow:0 3px 13px rgba(38,64,110,.035);
         }
+        [data-testid="stMetric"] {
+          background:#FFFFFF; border:1px solid #E7ECF4; border-radius:14px;
+          padding:.88rem .95rem; box-shadow:0 4px 16px rgba(35,65,120,.035);
+        }
+        [data-testid="stMetricLabel"] { color:#7B879A !important; font-size:.73rem !important; }
+        [data-testid="stMetricValue"] { color:#1B2B47 !important; font-weight:820; font-size:1.6rem !important; }
+        [data-testid="stMetricDelta"] { font-size:.68rem !important; }
         [data-testid="stFileUploader"] section,
         [data-testid="stFileUploaderDropzone"] {
-          background: #F7FBF9 !important;
-          border: 1.5px dashed #AFCFC2 !important;
-          border-radius: 15px !important;
-          padding: 1.2rem !important;
+          background:#F8FAFF !important; border:1.5px dashed #B9C9E6 !important;
+          border-radius:14px !important; padding:1.15rem !important;
         }
         [data-testid="stFileUploader"] section:hover,
         [data-testid="stFileUploaderDropzone"]:hover {
-          border-color: #147D73 !important;
-          background: #F0F8F4 !important;
+          border-color:#6090E8 !important; background:#F2F6FF !important;
         }
         [data-testid="stFileUploader"] button,
         [data-testid="stFileUploaderDropzone"] button {
-          background: #E5F2ED !important;
-          border: 1px solid #CFE4DA !important;
-          color: #0D655D !important;
-          border-radius: 9px !important;
+          background:#EDF3FF !important; border:1px solid #D9E5FF !important;
+          color:#2159BC !important; border-radius:9px !important;
         }
         [data-testid="stFileUploader"] small,
-        [data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] {
-          color: #687B73 !important;
-        }
+        [data-testid="stFileUploader"] label,
         [data-testid="stFileUploaderDropzoneInstructions"],
         [data-testid="stFileUploaderDropzoneInstructions"] div,
-        [data-testid="stFileUploaderDropzoneInstructions"] span,
-        [data-testid="stFileUploader"] label {
-          color: #526A60 !important;
+        [data-testid="stFileUploaderDropzoneInstructions"] span {
+          color:#60718C !important;
         }
-        [data-testid="stExpander"] {
-          border: 1px solid var(--dm-border);
-          border-radius: 13px;
-          background: #FFFFFF;
-        }
+        [data-testid="stExpander"] { border:1px solid #E5EAF3; border-radius:12px; background:#FFFFFF; }
         [data-testid="stChatMessage"] {
-          border: 1px solid #E2EBE7;
-          border-radius: 16px;
-          background: #FFFFFF;
-          padding: .9rem 1rem;
-          margin-bottom: .65rem;
+          border:1px solid #E5EAF3; border-radius:15px; background:#FFFFFF;
+          padding:.85rem 1rem; margin-bottom:.6rem;
         }
         [data-testid="stChatInput"] {
-          border: 1px solid #D8E5DF;
-          border-radius: 17px;
-          background: #FFFFFF;
-          box-shadow: 0 8px 24px rgba(19, 66, 55, .08);
+          border:1px solid #DCE5F4; border-radius:15px; background:#FFFFFF;
+          box-shadow:0 7px 20px rgba(30,65,130,.07);
         }
-        [data-testid="stChatInput"] textarea {
-          color: #203F38 !important;
-        }
-        [data-testid="stProgressBar"] > div > div > div > div {
-          background: #147D73 !important;
-        }
-        [data-testid="stAlert"] { border-radius: 12px; }
+        [data-testid="stChatInput"] textarea { color:#243650 !important; }
+        [data-testid="stProgressBar"] > div > div > div > div { background:#3977E5 !important; }
+        [data-testid="stAlert"] { border-radius:11px; }
 
-        @media (max-width: 900px) {
-          [data-testid="stSidebar"] { min-width: 255px !important; max-width: 255px !important; }
-          [data-testid="stMainBlockContainer"] { padding: 1.5rem 1.25rem 2.5rem; }
+        @media (max-width: 1050px) {
+          [data-testid="stSidebar"] { min-width:245px !important; max-width:245px !important; }
+          [data-testid="stMainBlockContainer"] { padding:1rem 1.1rem 2.2rem; }
         }
-        @media (max-width: 640px) {
-          [data-testid="stMainBlockContainer"] { padding: 1.2rem .85rem 2rem; }
-          .dm-hero { padding: 1.2rem; border-radius: 16px; }
-          .dm-page-header { margin-bottom: 1rem; }
+        @media (max-width: 700px) {
+          [data-testid="stSidebar"] { min-width:0 !important; max-width:unset !important; }
+          [data-testid="stMainBlockContainer"] { padding:.85rem .7rem 1.8rem; }
+          .dm-page-header { margin-bottom:.85rem; }
         }
         </style>
         """,
@@ -311,23 +260,53 @@ def _select_page(page: str) -> None:
     st.session_state["current_page"] = page
 
 
+def _go_upload() -> None:
+    st.session_state["current_page"] = "Upload Documents"
+
+
+def _go_chat() -> None:
+    st.session_state["current_page"] = "AI Chat Assistant"
+
+
+def render_topbar() -> None:
+    """Render the shared search and primary action row."""
+    _inject_workspace_styles()
+    search_col, spacer_col, action_col = st.columns([4.5, 1.8, 1.35], vertical_alignment="center")
+    with search_col:
+        st.text_input(
+            "Search documents, folders, tags…",
+            key="global_search",
+            placeholder="⌕  Search documents, folders, tags…",
+            label_visibility="collapsed",
+        )
+    with spacer_col:
+        st.markdown("<div class='dm-topbar-spacer'></div>", unsafe_allow_html=True)
+    with action_col:
+        st.button(
+            "＋  Add document",
+            key="dm_top_add_document",
+            type="primary",
+            use_container_width=True,
+            on_click=_go_upload,
+        )
+
+
 def render_sidebar(doc_count: int, chunk_count: int, llm_status: tuple[bool, str]) -> str:
-    """Render compact navigation and high-contrast workspace status."""
+    """Render document-first navigation and the AI copilot shortcut."""
     _inject_workspace_styles()
     current_page = st.session_state.get("current_page", "Dashboard")
-    nav_lookup = {item[0]: (item[1], item[2]) for item in NAV_ITEMS}
 
     with st.sidebar:
         st.markdown(
             """
             <div class="dm-sidebar-brand">
-              <div class="dm-sidebar-logo">📄</div>
+              <div class="dm-sidebar-logo">✦</div>
               <div>
                 <div class="dm-sidebar-name">DocuMind</div>
                 <div class="dm-sidebar-sub">Document intelligence workspace</div>
               </div>
             </div>
-            <div style="height:1.25rem"></div>
+            <div style="height:1.2rem"></div>
             """,
             unsafe_allow_html=True,
         )
@@ -342,48 +321,45 @@ def render_sidebar(doc_count: int, chunk_count: int, llm_status: tuple[bool, str
                 args=(page,),
             )
 
-        st.markdown(
-            """
-            <div class="dm-sidebar-divider"></div>
-            <div class="dm-sidebar-label">WORKSPACE STATUS</div>
-            """,
-            unsafe_allow_html=True,
-        )
+        ok, msg = llm_status
+        provider_text = escape(str(msg))
+        dot_class = "ok" if ok else ""
+        status_label = "AI provider connected" if ok else "AI provider setup required"
         st.markdown(
             f"""
-            <div class="dm-sidebar-stats">
-              <div class="dm-sidebar-stat">
-                <div class="dm-sidebar-stat-label">Documents</div>
-                <div class="dm-sidebar-stat-value">{int(doc_count)}</div>
-              </div>
-              <div class="dm-sidebar-stat">
-                <div class="dm-sidebar-stat-label">Indexed chunks</div>
-                <div class="dm-sidebar-stat-value">{int(chunk_count)}</div>
-              </div>
+            <div class="dm-copilot-card">
+              <div class="dm-copilot-title">✦  AI Copilot</div>
+              <div class="dm-copilot-copy">Ask, analyze, and retrieve information from your indexed documents.</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
+        if st.button("Open Copilot  →", key="dm_sidebar_copilot", use_container_width=True, on_click=_go_chat):
+            pass
 
-        ok, msg = llm_status
-        provider_text = escape(str(msg))
-        dot_class = "ok" if ok else ""
-        status_text = "AI provider ready" if ok else "AI provider needs setup"
         st.markdown(
             f"""
+            <div class="dm-sidebar-divider"></div>
             <div class="dm-provider">
               <span class="dm-provider-dot {dot_class}"></span>
-              <strong>{status_text}</strong><br>
+              <strong>{status_label}</strong><br>
               {provider_text}
             </div>
             """,
             unsafe_allow_html=True,
         )
-
-        st.markdown("<div style='height:.8rem'></div>", unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="dm-user-footer">
+              <div class="dm-user-avatar">AD</div>
+              <div><div class="dm-user-name">Workspace Admin</div><div class="dm-user-role">Administrator</div></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         if st.session_state.get("authenticated") and st.session_state.get("auth_enabled"):
-            if st.button("↪  Sign out", key="dm_sign_out", use_container_width=True):
+            if st.button("Sign out", key="dm_sign_out", use_container_width=True):
                 st.session_state["authenticated"] = False
                 st.rerun()
 
-    return current_page
+    return st.session_state.get("current_page", current_page)
