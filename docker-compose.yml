@@ -1,0 +1,11 @@
+services:
+  documind:
+    build: .
+    container_name: documind-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped
