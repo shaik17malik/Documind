@@ -114,6 +114,11 @@ def _render_login() -> None:
           margin-top:1.1rem;
         }
         .dm-login-card-heading { margin-bottom:1.4rem; }
+        .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] {
+          border:1px solid #E4EAF4 !important; border-radius:21px !important;
+          background:#FFFFFF !important; padding:1.7rem 1.8rem;
+          box-shadow:0 15px 48px rgba(38,70,130,.09);
+        }
         .dm-login-card-heading h2 {
           color:#17243C !important; font-size:1.7rem; font-weight:820;
           letter-spacing:-.04em; margin:.9rem 0 .3rem;
@@ -192,37 +197,36 @@ def _render_login() -> None:
         )
 
     with right:
-        st.markdown('<div class="dm-login-card">', unsafe_allow_html=True)
-        st.markdown(
-            """
-            <div class="dm-login-card-heading">
-              <span class="dm-pill">SECURE WORKSPACE ACCESS</span>
-              <h2>Welcome back</h2>
-              <p>Sign in to continue to your DocuMind knowledge base.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        with st.form("login_form"):
-            username = st.text_input("Username", placeholder="Enter your username")
-            password = st.text_input("Password", type="password", placeholder="Enter your password")
-            submitted = st.form_submit_button("Sign in to DocuMind  →", type="primary", use_container_width=True)
-            if submitted:
-                expected_hash = hashlib.sha256(DEMO_PASSWORD.encode()).hexdigest()
-                given_hash = hashlib.sha256(password.encode()).hexdigest()
-                if username == DEMO_USERNAME and hmac.compare_digest(given_hash, expected_hash):
-                    st.session_state["authenticated"] = True
-                    st.rerun()
-                else:
-                    st.error("The username or password is incorrect.")
-        st.markdown(
-            """
-            <div class="dm-login-footer">DocuMind · Document intelligence workspace</div>
-            <div class="dm-login-security">◈  Your workspace session is protected</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            st.markdown(
+                """
+                <div class="dm-login-card-heading">
+                  <span class="dm-pill">SECURE WORKSPACE ACCESS</span>
+                  <h2>Welcome back</h2>
+                  <p>Sign in to continue to your DocuMind knowledge base.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            with st.form("login_form"):
+                username = st.text_input("Username", placeholder="Enter your username")
+                password = st.text_input("Password", type="password", placeholder="Enter your password")
+                submitted = st.form_submit_button("Sign in to DocuMind  →", type="primary", use_container_width=True)
+                if submitted:
+                    expected_hash = hashlib.sha256(DEMO_PASSWORD.encode()).hexdigest()
+                    given_hash = hashlib.sha256(password.encode()).hexdigest()
+                    if username == DEMO_USERNAME and hmac.compare_digest(given_hash, expected_hash):
+                        st.session_state["authenticated"] = True
+                        st.rerun()
+                    else:
+                        st.error("The username or password is incorrect.")
+            st.markdown(
+                """
+                <div class="dm-login-footer">DocuMind · Document intelligence workspace</div>
+                <div class="dm-login-security">◈  Your workspace session is protected</div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 def _render_chat_history(memory: ConversationMemory) -> None:
     st.markdown(
