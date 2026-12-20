@@ -76,23 +76,140 @@ def _get_backend(embedding_model: str):
 
 
 def _render_login() -> None:
+    """Render the login screen using the same visual language as the workspace."""
     inject_workspace_styles()
     st.markdown(
         """
-        <div class="dm-eyebrow">DOCUMENT INTELLIGENCE WORKSPACE</div>
-        <div class="dm-hero">
-          <div class="dm-pill">DOCUMIND</div>
-          <h1>Your documents, ready to be understood.</h1>
-          <div class="dm-subtitle">Sign in to upload, organize, and search your document knowledge base.</div>
-        </div>
+        <style>
+        .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] {
+          max-width: 1160px;
+          padding-top: 2.6rem;
+          padding-bottom: 3rem;
+        }
+        .dm-login-marker { display: none; }
+        .dm-login-intro { padding: .9rem .55rem .9rem 0; }
+        .dm-login-brand { display:flex; align-items:center; gap:12px; margin-bottom:3.1rem; }
+        .dm-login-brand-icon {
+          width:48px; height:48px; display:grid; place-items:center;
+          border-radius:15px; background:#E8F4F1; font-size:25px;
+        }
+        .dm-login-brand-name { color:#183532; font-size:1.35rem; font-weight:800; line-height:1.1; }
+        .dm-login-brand-caption { color:#71827E; font-size:.76rem; margin-top:5px; }
+        .dm-login-copy { max-width:580px; }
+        .dm-login-copy h1 {
+          color:#183532 !important; font-size:clamp(2.25rem,4vw,3.35rem);
+          line-height:1.08; letter-spacing:-.045em; margin:.95rem 0 1rem;
+        }
+        .dm-login-copy p { color:#71827E; font-size:1.05rem; line-height:1.75; max-width:540px; }
+        .dm-login-features { display:grid; gap:14px; margin-top:2rem; max-width:540px; }
+        .dm-login-feature { display:flex; align-items:flex-start; gap:13px; }
+        .dm-login-feature-icon {
+          flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center;
+          border-radius:12px; background:#E8F4F1; color:#0F655E; font-size:1.05rem;
+        }
+        .dm-login-feature-title { color:#193633; font-weight:750; font-size:.92rem; margin:1px 0 3px; }
+        .dm-login-feature-text { color:#71827E; font-size:.82rem; line-height:1.5; }
+        .dm-login-footnote { color:#87958F; font-size:.76rem; margin-top:2.3rem; }
+        .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] {
+          border:1px solid #E2EBE7 !important; border-radius:22px !important;
+          background:#FFFFFF; box-shadow:0 16px 48px rgba(20,65,56,.07);
+          padding:1.3rem 1.35rem;
+        }
+        .dm-login-card-heading { padding:.15rem .15rem 1rem; }
+        .dm-login-card-heading h2 {
+          color:#193633 !important; font-size:1.65rem; font-weight:780;
+          letter-spacing:-.035em; margin:.9rem 0 .25rem;
+        }
+        .dm-login-card-heading p { color:#71827E; font-size:.88rem; margin:0; }
+        .stApp:has(.dm-login-marker) [data-testid="stTextInput"] label {
+          color:#36514B; font-size:.84rem; font-weight:650;
+        }
+        .stApp:has(.dm-login-marker) [data-testid="stTextInput"] input {
+          min-height:2.85rem; border-radius:11px; border-color:#DCE7E2;
+          background:#FBFDFC;
+        }
+        .stApp:has(.dm-login-marker) [data-testid="stTextInput"] input:focus {
+          border-color:#147D73; box-shadow:0 0 0 1px #147D73;
+        }
+        .stApp:has(.dm-login-marker) [data-testid="stFormSubmitButton"] button {
+          min-height:2.9rem; border-radius:11px; font-weight:750;
+          background:#147D73; border-color:#147D73; color:#FFFFFF;
+          margin-top:.3rem;
+        }
+        .stApp:has(.dm-login-marker) [data-testid="stFormSubmitButton"] button:hover {
+          background:#0F655E; border-color:#0F655E;
+        }
+        .dm-login-card-footer {
+          border-top:1px solid #E8EFEC; margin-top:1.1rem; padding-top:.9rem;
+          color:#82918B; font-size:.76rem; text-align:center;
+        }
+        @media(max-width:760px) {
+          .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] { padding-top:1rem; }
+          .dm-login-intro { padding:0 .1rem .5rem; }
+          .dm-login-brand { margin-bottom:1.5rem; }
+          .dm-login-copy h1 { font-size:2.15rem; }
+          .dm-login-features { margin-top:1.3rem; gap:10px; }
+          .dm-login-footnote { margin-top:1.2rem; }
+          .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] { padding:.8rem; }
+        }
+        </style>
+        <span class="dm-login-marker"></span>
         """,
         unsafe_allow_html=True,
     )
-    left, center, right = st.columns([1, 1.2, 1])
-    with center:
+
+    left, right = st.columns([1.12, 0.88], gap="large")
+    with left:
+        st.markdown(
+            """
+            <div class="dm-login-intro">
+              <div class="dm-login-brand">
+                <div class="dm-login-brand-icon">📄</div>
+                <div>
+                  <div class="dm-login-brand-name">DocuMind</div>
+                  <div class="dm-login-brand-caption">Document intelligence workspace</div>
+                </div>
+              </div>
+              <div class="dm-login-copy">
+                <div class="dm-eyebrow">YOUR PAPERLESS AI WORKSPACE</div>
+                <h1>Make every document easier to understand.</h1>
+                <p>Bring your files together, ask questions in plain language, and explore the evidence behind every AI-generated answer.</p>
+              </div>
+              <div class="dm-login-features">
+                <div class="dm-login-feature">
+                  <div class="dm-login-feature-icon">▤</div>
+                  <div><div class="dm-login-feature-title">One organized document vault</div>
+                  <div class="dm-login-feature-text">Keep your PDF and Word documents in one searchable workspace.</div></div>
+                </div>
+                <div class="dm-login-feature">
+                  <div class="dm-login-feature-icon">✦</div>
+                  <div><div class="dm-login-feature-title">Ask questions naturally</div>
+                  <div class="dm-login-feature-text">Find useful information with semantic and keyword search.</div></div>
+                </div>
+                <div class="dm-login-feature">
+                  <div class="dm-login-feature-icon">⌕</div>
+                  <div><div class="dm-login-feature-title">Verify answers with sources</div>
+                  <div class="dm-login-feature-text">Inspect retrieved passages and document references alongside answers.</div></div>
+                </div>
+              </div>
+              <div class="dm-login-footnote">A clearer, more connected way to work with your documents.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with right:
         with st.container(border=True):
-            st.markdown("### Welcome back")
-            st.caption("Enter your workspace credentials to continue.")
+            st.markdown(
+                """
+                <div class="dm-login-card-heading">
+                  <div class="dm-pill">SECURE WORKSPACE ACCESS</div>
+                  <h2>Welcome back</h2>
+                  <p>Sign in with your DocuMind workspace credentials.</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
             with st.form("login_form"):
                 username = st.text_input("Username", placeholder="Enter your username")
                 password = st.text_input("Password", type="password", placeholder="Enter your password")
@@ -105,7 +222,10 @@ def _render_login() -> None:
                         st.rerun()
                     else:
                         st.error("The username or password is incorrect.")
-
+            st.markdown(
+                '<div class="dm-login-card-footer">Your document workspace is waiting for you.</div>',
+                unsafe_allow_html=True,
+            )
 
 def _render_chat_history(memory: ConversationMemory) -> None:
     st.markdown('<div class="dm-eyebrow">SAVED IN THIS SESSION</div>', unsafe_allow_html=True)
