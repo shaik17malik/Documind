@@ -56,6 +56,11 @@ def _inject_workspace_styles() -> None:
     )
 
 
+def inject_workspace_styles() -> None:
+    """Public style hook used by the login screen and workspace pages."""
+    _inject_workspace_styles()
+
+
 def render_sidebar(doc_count: int, chunk_count: int, llm_status: tuple[bool, str]) -> str:
     """Render DocuMind's paperless, document-first workspace navigation."""
     _inject_workspace_styles()
