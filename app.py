@@ -32,7 +32,7 @@ from components.chat_interface import render_chat_interface
 from components.dashboard import render_dashboard
 from components.document_library import render_document_library
 from components.monitoring import render_monitoring
-from components.sidebar import inject_workspace_styles, render_sidebar
+from components.sidebar import inject_workspace_styles, render_sidebar, render_topbar
 from components.source_viewer import render_source_viewer
 from components.upload_section import render_upload_section
 
@@ -76,81 +76,77 @@ def _get_backend(embedding_model: str):
 
 
 def _render_login() -> None:
-    """Render the login screen using the same visual language as the workspace."""
+    """Render a secure login screen matching DocuMind's blue enterprise workspace."""
     inject_workspace_styles()
     st.markdown(
         """
         <style>
         .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] {
-          max-width: 1160px;
-          padding-top: 2.6rem;
-          padding-bottom: 3rem;
+          max-width: 1180px; padding-top: 2.3rem; padding-bottom: 3rem;
         }
-        .dm-login-marker { display: none; }
-        .dm-login-intro { padding: .9rem .55rem .9rem 0; }
-        .dm-login-brand { display:flex; align-items:center; gap:12px; margin-bottom:3.1rem; }
+        .dm-login-marker { display:none; }
+        .dm-login-layout { min-height: 650px; }
+        .dm-login-brand { display:flex; align-items:center; gap:12px; margin:0 0 3.6rem; }
         .dm-login-brand-icon {
-          width:48px; height:48px; display:grid; place-items:center;
-          border-radius:15px; background:#E8F4F1; font-size:25px;
+          display:grid; place-items:center; width:48px; height:48px;
+          border-radius:15px; background:linear-gradient(145deg,#DCEBFF,#EAEAFF);
+          color:#2563EB; font-size:25px;
         }
-        .dm-login-brand-name { color:#183532; font-size:1.35rem; font-weight:800; line-height:1.1; }
-        .dm-login-brand-caption { color:#71827E; font-size:.76rem; margin-top:5px; }
-        .dm-login-copy { max-width:580px; }
-        .dm-login-copy h1 {
-          color:#183532 !important; font-size:clamp(2.25rem,4vw,3.35rem);
-          line-height:1.08; letter-spacing:-.045em; margin:.95rem 0 1rem;
+        .dm-login-brand-name { color:#17243C; font-size:1.35rem; font-weight:850; line-height:1.05; }
+        .dm-login-brand-caption { color:#8290A5; font-size:.73rem; margin-top:5px; }
+        .dm-login-welcome { max-width:590px; padding:1.1rem .3rem; }
+        .dm-login-welcome h1 {
+          color:#17243C !important; font-size:clamp(2.4rem,4.4vw,3.65rem);
+          line-height:1.07; letter-spacing:-.055em; margin:.65rem 0 1.05rem;
         }
-        .dm-login-copy p { color:#71827E; font-size:1.05rem; line-height:1.75; max-width:540px; }
-        .dm-login-features { display:grid; gap:14px; margin-top:2rem; max-width:540px; }
+        .dm-login-welcome p { color:#71809A; font-size:1rem; line-height:1.75; max-width:520px; }
+        .dm-login-feature-list { display:grid; gap:17px; margin-top:2.4rem; max-width:510px; }
         .dm-login-feature { display:flex; align-items:flex-start; gap:13px; }
         .dm-login-feature-icon {
-          flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center;
-          border-radius:12px; background:#E8F4F1; color:#0F655E; font-size:1.05rem;
+          display:grid; place-items:center; width:38px; height:38px; flex:0 0 38px;
+          border-radius:12px; background:#EAF1FF; color:#2863C9; font-size:1.05rem;
         }
-        .dm-login-feature-title { color:#193633; font-weight:750; font-size:.92rem; margin:1px 0 3px; }
-        .dm-login-feature-text { color:#71827E; font-size:.82rem; line-height:1.5; }
-        .dm-login-footnote { color:#87958F; font-size:.76rem; margin-top:2.3rem; }
-        .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] {
-          border:1px solid #E2EBE7 !important; border-radius:22px !important;
-          background:#FFFFFF; box-shadow:0 16px 48px rgba(20,65,56,.07);
-          padding:1.3rem 1.35rem;
+        .dm-login-feature-title { color:#243650; font-weight:760; font-size:.88rem; margin:1px 0 3px; }
+        .dm-login-feature-text { color:#8190A5; font-size:.78rem; line-height:1.5; }
+        .dm-login-card {
+          border:1px solid #E4EAF4; border-radius:21px; background:#FFFFFF;
+          padding:2rem 2.05rem; box-shadow:0 15px 48px rgba(38,70,130,.09);
+          margin-top:1.1rem;
         }
-        .dm-login-card-heading { padding:.15rem .15rem 1rem; }
+        .dm-login-card-heading { margin-bottom:1.4rem; }
         .dm-login-card-heading h2 {
-          color:#193633 !important; font-size:1.65rem; font-weight:780;
-          letter-spacing:-.035em; margin:.9rem 0 .25rem;
+          color:#17243C !important; font-size:1.7rem; font-weight:820;
+          letter-spacing:-.04em; margin:.9rem 0 .3rem;
         }
-        .dm-login-card-heading p { color:#71827E; font-size:.88rem; margin:0; }
+        .dm-login-card-heading p { color:#7A879B; font-size:.84rem; margin:0; line-height:1.55; }
         .stApp:has(.dm-login-marker) [data-testid="stTextInput"] label {
-          color:#36514B; font-size:.84rem; font-weight:650;
+          color:#465873; font-size:.8rem; font-weight:700;
         }
         .stApp:has(.dm-login-marker) [data-testid="stTextInput"] input {
-          min-height:2.85rem; border-radius:11px; border-color:#DCE7E2;
-          background:#FBFDFC;
+          min-height:2.9rem; border-radius:10px; border:1px solid #DFE6F1;
+          background:#FBFCFF; color:#1D2D48;
         }
         .stApp:has(.dm-login-marker) [data-testid="stTextInput"] input:focus {
-          border-color:#147D73; box-shadow:0 0 0 1px #147D73;
+          border-color:#5B8FEA; box-shadow:0 0 0 1px #5B8FEA;
         }
         .stApp:has(.dm-login-marker) [data-testid="stFormSubmitButton"] button {
-          min-height:2.9rem; border-radius:11px; font-weight:750;
-          background:#147D73; border-color:#147D73; color:#FFFFFF;
-          margin-top:.3rem;
+          min-height:2.95rem; border-radius:10px; font-weight:780;
+          background:#2563EB; border-color:#2563EB; color:#FFFFFF; margin-top:.5rem;
         }
         .stApp:has(.dm-login-marker) [data-testid="stFormSubmitButton"] button:hover {
-          background:#0F655E; border-color:#0F655E;
+          background:#174BB8; border-color:#174BB8;
         }
-        .dm-login-card-footer {
-          border-top:1px solid #E8EFEC; margin-top:1.1rem; padding-top:.9rem;
-          color:#82918B; font-size:.76rem; text-align:center;
+        .dm-login-footer {
+          border-top:1px solid #EDF0F6; margin-top:1.15rem; padding-top:.9rem;
+          color:#94A0B2; font-size:.71rem; text-align:center;
         }
-        @media(max-width:760px) {
-          .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] { padding-top:1rem; }
-          .dm-login-intro { padding:0 .1rem .5rem; }
-          .dm-login-brand { margin-bottom:1.5rem; }
-          .dm-login-copy h1 { font-size:2.15rem; }
-          .dm-login-features { margin-top:1.3rem; gap:10px; }
-          .dm-login-footnote { margin-top:1.2rem; }
-          .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] { padding:.8rem; }
+        .dm-login-security { display:flex; justify-content:center; gap:7px; align-items:center; color:#8794A8; font-size:.7rem; margin-top:1rem; }
+        @media(max-width:850px) {
+          .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] { padding:1rem .9rem 2rem; }
+          .dm-login-brand { margin-bottom:1.4rem; }
+          .dm-login-welcome h1 { font-size:2.25rem; }
+          .dm-login-feature-list { margin-top:1.3rem; gap:11px; }
+          .dm-login-card { padding:1.3rem; margin-top:.5rem; }
         }
         </style>
         <span class="dm-login-marker"></span>
@@ -158,74 +154,75 @@ def _render_login() -> None:
         unsafe_allow_html=True,
     )
 
-    left, right = st.columns([1.12, 0.88], gap="large")
+    left, right = st.columns([1.08, 0.92], gap="large")
     with left:
         st.markdown(
             """
-            <div class="dm-login-intro">
+            <div class="dm-login-welcome">
               <div class="dm-login-brand">
-                <div class="dm-login-brand-icon">📄</div>
+                <div class="dm-login-brand-icon">✦</div>
                 <div>
                   <div class="dm-login-brand-name">DocuMind</div>
-                  <div class="dm-login-brand-caption">Document intelligence workspace</div>
+                  <div class="dm-login-brand-caption">Enterprise document intelligence</div>
                 </div>
               </div>
-              <div class="dm-login-copy">
-                <div class="dm-eyebrow">YOUR PAPERLESS AI WORKSPACE</div>
-                <h1>Make every document easier to understand.</h1>
-                <p>Bring your files together, ask questions in plain language, and explore the evidence behind every AI-generated answer.</p>
-              </div>
-              <div class="dm-login-features">
+              <div class="dm-eyebrow">YOUR KNOWLEDGE, CONNECTED</div>
+              <h1>Make your knowledge work smarter.</h1>
+              <p>Bring your PDF and Word documents into one secure workspace. Search naturally, get AI-assisted answers, and verify every response with its source evidence.</p>
+              <div class="dm-login-feature-list">
                 <div class="dm-login-feature">
                   <div class="dm-login-feature-icon">▤</div>
-                  <div><div class="dm-login-feature-title">One organized document vault</div>
-                  <div class="dm-login-feature-text">Keep your PDF and Word documents in one searchable workspace.</div></div>
+                  <div><div class="dm-login-feature-title">One searchable knowledge base</div>
+                  <div class="dm-login-feature-text">Organize your uploaded documents and keep their content ready for retrieval.</div></div>
                 </div>
                 <div class="dm-login-feature">
                   <div class="dm-login-feature-icon">✦</div>
-                  <div><div class="dm-login-feature-title">Ask questions naturally</div>
-                  <div class="dm-login-feature-text">Find useful information with semantic and keyword search.</div></div>
+                  <div><div class="dm-login-feature-title">Ask questions with AI</div>
+                  <div class="dm-login-feature-text">Use hybrid semantic and keyword search to find relevant information.</div></div>
                 </div>
                 <div class="dm-login-feature">
                   <div class="dm-login-feature-icon">⌕</div>
-                  <div><div class="dm-login-feature-title">Verify answers with sources</div>
-                  <div class="dm-login-feature-text">Inspect retrieved passages and document references alongside answers.</div></div>
+                  <div><div class="dm-login-feature-title">Trace every answer to its source</div>
+                  <div class="dm-login-feature-text">Review document citations and the retrieved passages behind AI responses.</div></div>
                 </div>
               </div>
-              <div class="dm-login-footnote">A clearer, more connected way to work with your documents.</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
     with right:
-        with st.container(border=True):
-            st.markdown(
-                """
-                <div class="dm-login-card-heading">
-                  <div class="dm-pill">SECURE WORKSPACE ACCESS</div>
-                  <h2>Welcome back</h2>
-                  <p>Sign in with your DocuMind workspace credentials.</p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            with st.form("login_form"):
-                username = st.text_input("Username", placeholder="Enter your username")
-                password = st.text_input("Password", type="password", placeholder="Enter your password")
-                submitted = st.form_submit_button("Sign in to DocuMind", type="primary", use_container_width=True)
-                if submitted:
-                    expected_hash = hashlib.sha256(DEMO_PASSWORD.encode()).hexdigest()
-                    given_hash = hashlib.sha256(password.encode()).hexdigest()
-                    if username == DEMO_USERNAME and hmac.compare_digest(given_hash, expected_hash):
-                        st.session_state["authenticated"] = True
-                        st.rerun()
-                    else:
-                        st.error("The username or password is incorrect.")
-            st.markdown(
-                '<div class="dm-login-card-footer">Your document workspace is waiting for you.</div>',
-                unsafe_allow_html=True,
-            )
+        st.markdown('<div class="dm-login-card">', unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="dm-login-card-heading">
+              <span class="dm-pill">SECURE WORKSPACE ACCESS</span>
+              <h2>Welcome back</h2>
+              <p>Sign in to continue to your DocuMind knowledge base.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        with st.form("login_form"):
+            username = st.text_input("Username", placeholder="Enter your username")
+            password = st.text_input("Password", type="password", placeholder="Enter your password")
+            submitted = st.form_submit_button("Sign in to DocuMind  →", type="primary", use_container_width=True)
+            if submitted:
+                expected_hash = hashlib.sha256(DEMO_PASSWORD.encode()).hexdigest()
+                given_hash = hashlib.sha256(password.encode()).hexdigest()
+                if username == DEMO_USERNAME and hmac.compare_digest(given_hash, expected_hash):
+                    st.session_state["authenticated"] = True
+                    st.rerun()
+                else:
+                    st.error("The username or password is incorrect.")
+        st.markdown(
+            """
+            <div class="dm-login-footer">DocuMind · Document intelligence workspace</div>
+            <div class="dm-login-security">◈  Your workspace session is protected</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 def _render_chat_history(memory: ConversationMemory) -> None:
     st.markdown(
@@ -337,6 +334,7 @@ def main() -> None:
         chunk_count=vector_store.total_chunks,
         llm_status=llm.check_status(),
     )
+    render_topbar()
 
     if page == "Dashboard":
         render_dashboard(
