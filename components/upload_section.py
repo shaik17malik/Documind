@@ -57,6 +57,21 @@ def render_upload_section(processor: DocumentProcessor) -> None:
             unsafe_allow_html=True,
         )
 
+    st.markdown('<div class="dm-section-title" style="margin-top:1.35rem">From file to answers</div>', unsafe_allow_html=True)
+    step_cols = st.columns(3, gap="medium")
+    steps = [
+        ("01", "Extract", "Read text and page information from PDF and Word files."),
+        ("02", "Index", "Split content into chunks and prepare semantic and keyword search."),
+        ("03", "Ask", "Explore your documents through answers with source evidence."),
+    ]
+    for column, (number, title, description) in zip(step_cols, steps):
+        with column:
+            with st.container(border=True):
+                st.markdown(
+                    f'<div class="dm-pill">STEP {number}</div><div class="dm-doc-title" style="margin-top:.7rem">{title}</div><div class="dm-muted">{description}</div>',
+                    unsafe_allow_html=True,
+                )
+
     if uploaded_files:
         st.markdown(
             f'<div class="dm-section-title" style="margin-top:1.35rem">{len(uploaded_files)} file(s) ready to process</div>',
