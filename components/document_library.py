@@ -55,6 +55,7 @@ def _render_rows(rows: list[dict], processor: DocumentProcessor, key_prefix: str
         icon = {"pdf": "📕", "docx": "📘"}.get(file_type, "📄")
         file_type_label = html.escape(file_type.upper())
         status = str(doc.get("status", "Added")).lower()
+        doc_id = str(doc.get("doc_id", ""))
 
         c_name, c_type, c_chunks, c_status, c_updated, c_action = st.columns([3.4, .75, .85, 1.05, 1.2, .75])
         with c_name:
@@ -82,7 +83,7 @@ def _render_rows(rows: list[dict], processor: DocumentProcessor, key_prefix: str
         with c_updated:
             st.markdown(f"<div class='dm-table-cell'>{_format_date(doc.get('uploaded_at', ''))}</div>", unsafe_allow_html=True)
         with c_action:
-            if st.button("Delete", key=f"delete_doc_{key_prefix}_{doc[\'doc_id\']}", use_container_width=True):
+            if st.button("Delete", key=f"delete_doc_{key_prefix}_{doc_id}", use_container_width=True):
                 processor.delete_document(doc["doc_id"])
                 st.session_state["last_status"] = f"Deleted {doc.get('doc_name', 'document')}."
                 st.rerun()
