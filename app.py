@@ -228,9 +228,16 @@ def _render_login() -> None:
             )
 
 def _render_chat_history(memory: ConversationMemory) -> None:
-    st.markdown('<div class="dm-eyebrow">SAVED IN THIS SESSION</div>', unsafe_allow_html=True)
-    st.title("Conversation history")
-    st.markdown('<div class="dm-subtitle">Review questions and document-grounded answers from your current session.</div>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">SAVED IN THIS SESSION</div>
+          <h1>Conversation history</h1>
+          <p>Review your questions, document-grounded answers, and the source references returned during this session.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     if not memory.messages:
         st.info("There are no conversations yet. Start by asking a question in the AI workspace.")
         if st.button("Open AI workspace", type="primary"):
@@ -247,9 +254,16 @@ def _render_chat_history(memory: ConversationMemory) -> None:
 
 
 def _render_settings() -> None:
-    st.markdown('<div class="dm-eyebrow">WORKSPACE PREFERENCES</div>', unsafe_allow_html=True)
-    st.title("Settings")
-    st.markdown('<div class="dm-subtitle">Configure document retrieval, chunking, and the language model used by the assistant.</div>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="dm-page-header">
+          <div class="dm-eyebrow">WORKSPACE PREFERENCES</div>
+          <h1>Settings</h1>
+          <p>Configure retrieval quality, document chunking, and the language model used by DocuMind.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     with st.container(border=True):
         st.markdown("### Retrieval and chunking")
