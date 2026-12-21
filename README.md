@@ -1,5 +1,13 @@
 # DocuMind — Enterprise Retrieval-Augmented Document Intelligence Assistant
 
+## 🌐 Live Demo
+**Live Application:** [Open DocuMind](https://documind-assistant.onrender.com)
+
+**Source Code:** [GitHub Repository](https://github.com/shaik17malik/Documind)
+
+> The live application is hosted on Render. If the free-tier service is sleeping, allow a short time for it to wake up. Demo sign-in, when enabled: username `admin`, password `documind-demo`. Deployment environment variables may override these defaults. Never use real or confidential documents in a public demo.
+
+
 **DocuMind** is an enterprise-grade Retrieval-Augmented Generation (RAG) document intelligence assistant built with Python and Streamlit. Users can upload multiple PDF (`.pdf`) and Word (`.docx`) documents, ask natural-language questions, and receive **evidence-grounded answers with explicit document names and page citations**.
 
 ---
