@@ -582,6 +582,91 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{
     color: #64748B;
     margin-top: 1rem;
 }}
+
+/* Accessibility and readable-content pass: enforce contrast on every page. */
+html, body, .stApp, [data-testid="stAppViewContainer"],
+[data-testid="stMain"], [data-testid="stMainBlockContainer"] {
+    color: #17243B !important;
+}
+.stMarkdown, .stMarkdown p, .stMarkdown li, .stMarkdown span,
+[data-testid="stCaptionContainer"], [data-testid="stText"],
+[data-testid="stAlert"] p, [data-testid="stExpander"] summary,
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"],
+label, .dm-page-title, .dm-page-sub, .dm-login-title,
+.dm-login-tagline {
+    color: #26364D !important;
+}
+.stMarkdown p, .stMarkdown li {
+    line-height: 1.6 !important;
+}
+.stCaption, [data-testid="stCaptionContainer"] {
+    color: #586A82 !important;
+    opacity: 1 !important;
+}
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stNumberInput"] input,
+div[data-testid="stDateInput"] input {
+    color: #17243B !important;
+    -webkit-text-fill-color: #17243B !important;
+    caret-color: #1D4ED8 !important;
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+}
+div[data-testid="stTextInput"] input::placeholder,
+div[data-testid="stTextArea"] textarea::placeholder {
+    color: #718096 !important;
+    -webkit-text-fill-color: #718096 !important;
+    opacity: 1 !important;
+}
+div[data-testid="stTextInput"] input:-webkit-autofill,
+div[data-testid="stTextInput"] input:-webkit-autofill:hover,
+div[data-testid="stTextInput"] input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #17243B !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+}
+div[data-testid="stTextInput"] button {
+    color: #52647D !important;
+    opacity: 1 !important;
+}
+div[data-testid="stTextInput"] button svg {
+    stroke: #52647D !important;
+}
+[data-testid="stFileUploader"], [data-testid="stFileUploader"] *,
+[data-testid="stAlert"], [data-testid="stAlert"] * {
+    color: #26364D !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+    background: #F8FAFF !important;
+    border: 1px dashed #9AAEC9 !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    color: #FFFFFF !important;
+    background: #245FE5 !important;
+    border: 1px solid #245FE5 !important;
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: #DCE5F0 !important;
+}
+.dm-empty-state, .dm-empty-state * {
+    color: #33465F !important;
+}
+.dm-empty-state h1, .dm-empty-state h2, .dm-empty-state h3,
+.dm-empty-state strong {
+    color: #172B49 !important;
+}
+.dm-status-text, .dm-status-text * {
+    color: #33465F !important;
+}
+[data-testid="stForm"] label,
+[data-testid="stWidgetLabel"] p {
+    color: #34465E !important;
+    font-weight: 600 !important;
+}
+@media (prefers-contrast: more) {
+    :root { --dm-muted: #40516A; --dm-subtle: #52647D; }
+}
+
 </style>
 """
 
