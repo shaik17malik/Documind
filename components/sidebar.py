@@ -305,6 +305,48 @@ def _inject_workspace_styles() -> None:
           [data-testid="stSidebar"] { min-width:220px !important; max-width:220px !important; }
         }
 
+
+        /* Modern Enterprise design system — shared by every workspace page. */
+        :root {
+          --dm-bg:#F5F8FE; --dm-surface:#FFFFFF; --dm-blue:#245FE5;
+          --dm-blue-dark:#1749B5; --dm-blue-soft:#EAF1FF;
+          --dm-ink:#17243B; --dm-text:#52627A; --dm-muted:#8491A5;
+          --dm-border:#E4EAF4; --dm-shadow:0 8px 26px rgba(35,65,120,.055);
+        }
+        .stApp,[data-testid="stAppViewContainer"] {background:#F5F8FE!important;}
+        [data-testid="stHeader"] {background:rgba(245,248,254,.94)!important;}
+        [data-testid="stMainBlockContainer"] {max-width:1600px;padding:1.25rem 1.8rem 3rem!important;}
+        [data-testid="stSidebar"] {background:#fff!important;border-right:1px solid #E5EBF4!important;min-width:252px!important;max-width:252px!important;}
+        [data-testid="stSidebar"] > div:first-child {padding:1.15rem .9rem 1rem!important;}
+        .dm-sidebar-brand {padding:.35rem .45rem 1.1rem!important;gap:12px!important;}
+        .dm-sidebar-logo {width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#E5F0FF,#DCE7FF)!important;color:#245FE5!important;box-shadow:inset 0 0 0 1px #D7E5FF;}
+        .dm-sidebar-name {font-size:1.12rem!important;letter-spacing:-.035em!important;color:#182944!important;}
+        .dm-sidebar-sub {font-size:.64rem!important;color:#8A97AA!important;}
+        [data-testid="stSidebar"] [data-testid="stButton"] button {min-height:2.65rem!important;border-radius:9px!important;padding:.52rem .78rem!important;font-size:.82rem!important;font-weight:620!important;color:#59677D!important;}
+        [data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] {background:#EAF1FF!important;border:1px solid #DCE8FF!important;color:#2058C4!important;box-shadow:inset 3px 0 #3475E8!important;}
+        .dm-copilot-card {background:linear-gradient(135deg,#F5F8FF,#EDF3FF)!important;border:1px solid #DFE8F8!important;border-radius:13px!important;padding:1rem!important;}
+        .dm-user-footer {padding:.9rem .3rem!important;}
+        .dm-page-header {margin:.2rem 0 1.25rem!important;}
+        .dm-page-header h1 {font-size:1.72rem!important;font-weight:780!important;letter-spacing:-.045em!important;color:#192A45!important;}
+        .dm-page-header p {font-size:.82rem!important;color:#8491A5!important;}
+        [data-testid="stMetric"] {border:1px solid #E5EBF4!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 16px rgba(35,65,120,.035)!important;padding:1rem!important;min-height:116px;}
+        [data-testid="stMetricLabel"] {color:#7D8BA0!important;font-size:.72rem!important;font-weight:650!important;}
+        [data-testid="stMetricValue"] {color:#192A45!important;font-size:1.65rem!important;font-weight:790!important;letter-spacing:-.035em!important;}
+        [data-testid="stVerticalBlockBorderWrapper"] {border:1px solid #E5EBF4!important;border-radius:14px!important;background:#fff!important;box-shadow:0 5px 18px rgba(35,65,120,.035)!important;}
+        .dm-section-title {font-size:.88rem!important;font-weight:760!important;color:#22334E!important;}
+        .dm-doc-title {font-size:.76rem!important;color:#263751!important;font-weight:680!important;}
+        .dm-muted {font-size:.68rem!important;color:#8794A7!important;}
+        .dm-table-rule {background:#EDF1F7!important;margin:.28rem 0!important;}
+        .dm-file-icon {background:#EDF3FF!important;border:1px solid #E3EBFA!important;}
+        [data-testid="stTabs"] button[role="tab"] {font-size:.74rem!important;font-weight:650!important;}
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {color:#245FE5!important;border-bottom:2px solid #245FE5!important;}
+        .stButton>button,[data-testid="stFormSubmitButton"] button {border-radius:9px!important;font-weight:680!important;min-height:2.5rem!important;}
+        .stButton>button[kind="primary"],[data-testid="stFormSubmitButton"] button[kind="primary"] {background:#245FE5!important;border-color:#245FE5!important;color:#fff!important;box-shadow:0 4px 10px rgba(36,95,229,.14)!important;}
+        [data-testid="stTextInput"] input,[data-testid="stTextArea"] textarea,[data-testid="stSelectbox"] div[data-baseweb="select"]>div {border:1px solid #DFE6F0!important;border-radius:9px!important;background:#fff!important;}
+        [data-testid="stChatMessage"] {border:1px solid #E5EBF4!important;border-radius:13px!important;background:#fff!important;}
+        [data-testid="stChatInput"] {border:1px solid #DDE6F3!important;border-radius:13px!important;background:#fff!important;}
+        @media(max-width:850px){[data-testid="stMainBlockContainer"]{padding:.9rem .8rem 2rem!important;}[data-testid="stSidebar"]{min-width:0!important;max-width:unset!important;}}
+
         </style>
         """,
         unsafe_allow_html=True,
