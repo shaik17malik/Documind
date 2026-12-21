@@ -153,6 +153,21 @@ def _render_login() -> None:
           .dm-login-feature-list { margin-top:1.3rem; gap:11px; }
           .dm-login-card { padding:1.3rem; margin-top:.5rem; }
         }
+
+        /* Matching Modern Enterprise login treatment. */
+        .stApp:has(.dm-login-marker),.stApp:has(.dm-login-marker) [data-testid="stAppViewContainer"] {background:linear-gradient(135deg,#F5F8FE 0%,#EDF3FF 100%)!important;}
+        .stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"] {max-width:1240px!important;padding-top:2.1rem!important;}
+        .dm-login-brand-icon {background:linear-gradient(145deg,#E4F0FF,#DCE7FF)!important;color:#245FE5!important;border:1px solid #D8E5FB;box-shadow:0 5px 15px rgba(36,95,229,.08);}
+        .dm-login-brand-name {color:#192A45!important;letter-spacing:-.035em;}
+        .dm-login-welcome h1 {color:#192A45!important;letter-spacing:-.055em!important;}
+        .dm-login-welcome p {color:#687991!important;}
+        .dm-login-feature-icon {background:#EAF1FF!important;color:#245FE5!important;border:1px solid #DCE8FF;}
+        .dm-login-card-heading h2 {color:#192A45!important;}
+        .stApp:has(.dm-login-marker) [data-testid="stVerticalBlockBorderWrapper"] {border:1px solid #E2E9F4!important;border-radius:17px!important;box-shadow:0 14px 42px rgba(35,65,120,.075)!important;}
+        .stApp:has(.dm-login-marker) [data-testid="stTextInput"] input {background:#FBFCFF!important;border-color:#DFE6F0!important;border-radius:9px!important;}
+        .stApp:has(.dm-login-marker) [data-testid="stFormSubmitButton"] button {background:#245FE5!important;border-color:#245FE5!important;border-radius:9px!important;box-shadow:0 5px 13px rgba(36,95,229,.16)!important;}
+        @media(max-width:850px){.stApp:has(.dm-login-marker) [data-testid="stMainBlockContainer"]{padding:1rem .85rem 2rem!important;}.dm-login-welcome h1{font-size:2.2rem!important;}}
+
         </style>
         <span class="dm-login-marker"></span>
         """,
