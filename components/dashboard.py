@@ -50,8 +50,8 @@ def _render_document_rows(rows: list[dict]) -> None:
     h1, h2, h3, h4, h5 = st.columns([4.2, .75, 1.05, 1.0, 1.35])
     h1.caption("NAME")
     h2.caption("TYPE")
-    h3.caption("STATUS")
-    h4.caption("SIZE")
+    h3.caption("SOURCE")
+    h4.caption("AI USAGE")
     h5.caption("LAST UPDATED")
     st.markdown("<div class='dm-table-rule'></div>", unsafe_allow_html=True)
 
@@ -113,10 +113,10 @@ def render_dashboard(documents: list, total_chunks: int, total_questions: int, l
     metrics_col, health_col = st.columns([4.35, 1.2], gap="medium")
     with metrics_col:
         k1, k2, k3, k4 = st.columns(4, gap="small")
-        k1.metric("Total Documents", f"{len(documents):,}")
-        k2.metric("Total Size", _format_size(total_size))
-        k3.metric("Indexed Chunks", f"{int(total_chunks):,}")
-        k4.metric("AI Questions", f"{int(total_questions):,}")
+        k1.metric("▤  Total Documents", f"{len(documents):,}", "Your knowledge base")
+        k2.metric("▥  Total Size", _format_size(total_size), "Storage used")
+        k3.metric("◉  Sources", f"{file_sources:,}", "PDF and Word files")
+        k4.metric("✦  AI Usage", f"{int(total_questions):,}", "Questions this session")
     with health_col:
         with st.container(border=True):
             st.markdown('<div class="dm-section-title">Knowledge Health</div>', unsafe_allow_html=True)
