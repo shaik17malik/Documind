@@ -2,14 +2,16 @@ from functools import lru_cache
 from typing import List
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from config.settings import EMBEDDING_MODEL
 
 
 @lru_cache(maxsize=2)
-def _load_model(model_name: str) -> SentenceTransformer:
-    """Load and cache the SentenceTransformer model."""
+def _load_model(model_name: str):
+    """Load the SentenceTransformer model only when embeddings are first requested."""
+    # Keep the heavyweight PyTorch/SentenceTransformer imports out of dashboard startup.
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer(model_name)
 
 
@@ -20,7 +22,7 @@ class EmbeddingService:
         self.model_name = model_name
 
     @property
-    def model(self) -> SentenceTransformer:
+    def model(self):
         return _load_model(self.model_name)
 
     def embed_texts(self, texts: List[str], batch_size: int = 32) -> np.ndarray:
@@ -39,9 +41,9 @@ class EmbeddingService:
         """Embed a single query string into a (1, dim) normalized float32 array."""
         if self.model_name.startswith("BAAI/bge"):
             query = f"Represent this sentence for searching relevant passages: {query}"
-        vec = self.model.encode(
+        vectors = self.model.encode(
             [query],
             show_progress_bar=False,
             normalize_embeddings=True,
         )
-        return np.asarray(vec, dtype=np.float32)
+        return np.asarray(vectors, dtype=np.float32)
