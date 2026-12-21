@@ -83,7 +83,7 @@ def render_dashboard(documents: list, total_chunks: int, total_questions: int, l
             st.markdown(f"<div class='dm-muted' style='margin:.55rem 0 .4rem'>{len(recent)} document(s) found</div>",unsafe_allow_html=True)
             _render_document_rows(recent[:8])
             if not documents:
-                st.button("＋  Upload your first document",key="dm_empty_upload",type="primary",use_container_width=True,on_click=lambda:_open_page("Upload Documents"))
+                if st.button("＋  Upload your first document",key="dm_empty_upload",type="primary",use_container_width=True): _open_page("Upload Documents")
     with right:
         with st.container(border=True):
             st.markdown('<div class="dm-section-title">Knowledge health</div>',unsafe_allow_html=True)
@@ -96,9 +96,9 @@ def render_dashboard(documents: list, total_chunks: int, total_questions: int, l
                 st.markdown('<div class="dm-muted" style="padding:.7rem 0">Your knowledge health appears here after your first upload.</div>',unsafe_allow_html=True)
         with st.container(border=True):
             st.markdown('<div class="dm-section-title">Quick actions</div><div class="dm-muted">Jump straight into your workspace.</div>',unsafe_allow_html=True)
-            st.button("＋  Upload documents",key="dm_quick_upload",type="primary",use_container_width=True,on_click=lambda:_open_page("Upload Documents"))
-            st.button("✦  Ask your documents",key="dm_quick_chat",use_container_width=True,on_click=lambda:_open_page("AI Chat Assistant"))
-            st.button("▤  Browse document vault",key="dm_quick_library",use_container_width=True,on_click=lambda:_open_page("Document Library"))
+            if st.button("＋  Upload documents",key="dm_quick_upload",type="primary",use_container_width=True): _open_page("Upload Documents")
+            if st.button("✦  Ask your documents",key="dm_quick_chat",use_container_width=True): _open_page("AI Chat Assistant")
+            if st.button("▤  Browse document vault",key="dm_quick_library",use_container_width=True): _open_page("Document Library")
         with st.container(border=True):
             st.markdown('<div class="dm-section-title">Workspace activity</div>',unsafe_allow_html=True)
             st.markdown(f"""<div class="dm-activity-item"><div class="dm-activity-dot"></div><div><div class="dm-doc-title">Latest status</div><div class="dm-muted">{html.escape(str(last_status))}</div></div></div>
