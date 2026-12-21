@@ -284,6 +284,27 @@ def _inject_workspace_styles() -> None:
           [data-testid="stMainBlockContainer"] { padding:.85rem .7rem 1.8rem; }
           .dm-page-header { margin-bottom:.85rem; }
         }
+        
+        /* NEXORA-inspired dashboard refinement */
+        .dm-page-header { margin:.25rem 0 1.15rem; }
+        .dm-page-header h1 { font-size:1.55rem !important; font-weight:760 !important; letter-spacing:-.035em; }
+        .dm-page-header p { font-size:.78rem !important; color:#8793A6 !important; }
+        [data-testid="stMetric"] { min-height:122px; padding:.8rem .85rem !important; border-radius:13px !important; background:linear-gradient(145deg,#FFFFFF,#FBFCFF) !important; }
+        [data-testid="stMetricLabel"] { font-size:.68rem !important; color:#78869B !important; }
+        [data-testid="stMetricValue"] { font-size:1.45rem !important; color:#17243C !important; }
+        [data-testid="stMetricDelta"] { font-size:.62rem !important; }
+        .dm-section-title { font-size:.82rem !important; font-weight:760 !important; }
+        .dm-doc-title { font-size:.73rem !important; font-weight:680 !important; }
+        .dm-muted { font-size:.65rem !important; }
+        .dm-table-cell { font-size:.68rem !important; }
+        .dm-type-pill { font-size:.59rem !important; }
+        [data-testid="stVerticalBlockBorderWrapper"] { border-radius:13px !important; box-shadow:0 4px 18px rgba(37,69,125,.045) !important; }
+        [data-testid="stTabs"] button[role="tab"] { font-size:.7rem !important; }
+        @media(max-width:900px) {
+          [data-testid="stMainBlockContainer"] { padding:.8rem .8rem 2rem !important; }
+          [data-testid="stSidebar"] { min-width:220px !important; max-width:220px !important; }
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
