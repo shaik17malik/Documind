@@ -143,3 +143,23 @@ def test_delete_document_and_persistence(isolated_processor, embedding_service):
     deleted = proc.delete_document(rec["doc_id"])
     assert deleted is True
     assert vs.total_chunks == 0
+
+
+def test_activity_logging_and_access_tracking(isolated_processor):
+    proc, _, _, _ = isolated_processor
+    pdf_bytes = _make_pdf_bytes(["Enterprise knowledge base telemetry test."])
+    rec = proc.ingest_file("telemetry.pdf", pdf_bytes)
+    assert rec["access_count"] == 0
+
+    proc.record_document_access(["telemetry.pdf"])
+    docs = proc.list_documents()
+    assert docs[0]["access_count"] == 1
+
+    chunks = proc.get_document_chunks(rec["doc_id"], limit=5)
+    assert len(chunks) >= 1
+
+    proc.activity_logger.log_event("question", "Asked: telemetry", "1 citation", doc_name="telemetry.pdf")
+    assert proc.activity_logger.get_total_questions() == 1
+    events = proc.activity_logger.get_events(limit=5)
+    assert any(e["event_type"] == "indexed" for e in events)
+    assert any(e["event_type"] == "question" for e in events)
