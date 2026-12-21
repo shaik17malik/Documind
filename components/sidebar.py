@@ -347,6 +347,32 @@ def _inject_workspace_styles() -> None:
         [data-testid="stChatInput"] {border:1px solid #DDE6F3!important;border-radius:13px!important;background:#fff!important;}
         @media(max-width:850px){[data-testid="stMainBlockContainer"]{padding:.9rem .8rem 2rem!important;}[data-testid="stSidebar"]{min-width:0!important;max-width:unset!important;}}
 
+        
+        /* FINAL DOCUMIND DESIGN OVERRIDES */
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+        html,body,[class*="css"]{font-family:'DM Sans',Inter,system-ui,sans-serif!important}
+        .stApp,[data-testid="stAppViewContainer"]{background:#F6F8FC!important;color:#17243B!important}
+        [data-testid="stHeader"]{background:rgba(246,248,252,.96)!important}
+        [data-testid="stMainBlockContainer"]{max-width:1600px!important;padding:1.05rem 1.65rem 2.5rem!important}
+        [data-testid="stSidebar"]{background:#fff!important;border-right:1px solid #E7EBF2!important;min-width:252px!important;max-width:252px!important}
+        [data-testid="stSidebar"] [data-testid="stButton"] button{min-height:2.55rem!important;border-radius:9px!important;background:transparent!important;border:1px solid transparent!important;color:#59677C!important;font-size:.8rem!important;font-weight:650!important;text-align:left!important;justify-content:flex-start!important;padding:.48rem .72rem!important;box-shadow:none!important}
+        [data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{background:#EDF3FF!important;border-color:#E1EAFC!important;color:#2057BD!important;box-shadow:inset 3px 0 #3473E4!important}
+        .dm-sidebar-logo{background:#EAF1FF!important;color:#2864DC!important;border-radius:12px!important}
+        .dm-sidebar-name{color:#17243B!important}.dm-sidebar-sub{color:#8995A7!important}
+        .dm-page-header{margin:.1rem 0 1.15rem!important}
+        .dm-page-header h1{font-size:1.65rem!important;font-weight:800!important;color:#17243B!important;letter-spacing:-.04em!important;margin:0 0 .25rem!important}
+        .dm-page-header p{font-size:.82rem!important;color:#7D899C!important;margin:0!important}
+        [data-testid="stMetric"]{background:#fff!important;border:1px solid #E5EAF2!important;border-radius:12px!important;padding:.9rem!important;min-height:104px;box-shadow:0 5px 18px rgba(28,50,92,.045)!important}
+        [data-testid="stMetricLabel"]{font-size:.69rem!important;color:#78869A!important;font-weight:650!important}
+        [data-testid="stMetricValue"]{font-size:1.55rem!important;color:#1A2A45!important;font-weight:800!important}
+        [data-testid="stVerticalBlockBorderWrapper"]{background:#fff!important;border:1px solid #E5EAF2!important;border-radius:13px!important;box-shadow:0 5px 18px rgba(28,50,92,.045)!important}
+        .stButton>button,[data-testid="stFormSubmitButton"] button{border-radius:9px!important;font-weight:700!important}
+        .stButton>button[kind="primary"],[data-testid="stFormSubmitButton"] button[kind="primary"]{background:#2864DC!important;border-color:#2864DC!important;color:#fff!important}
+        .stButton>button[kind="primary"] p,[data-testid="stFormSubmitButton"] button[kind="primary"] p{color:#fff!important}
+        [data-testid="stTextInput"] input,[data-testid="stTextArea"] textarea{border:1px solid #DFE6F0!important;border-radius:9px!important;background:#fff!important}
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"]{color:#2864DC!important;border-bottom:2px solid #2864DC!important}
+        @media(max-width:700px){[data-testid="stMainBlockContainer"]{padding:.8rem .65rem 1.8rem!important}}
+
         </style>
         """,
         unsafe_allow_html=True,
