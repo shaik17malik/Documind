@@ -50,8 +50,8 @@ def _render_document_rows(rows: list[dict]) -> None:
     h1, h2, h3, h4, h5 = st.columns([4.2, .75, 1.05, 1.0, 1.35])
     h1.caption("NAME")
     h2.caption("TYPE")
-    h3.caption("SOURCE")
-    h4.caption("AI USAGE")
+    h3.caption("STATUS")
+    h4.caption("SIZE")
     h5.caption("LAST UPDATED")
     st.markdown("<div class='dm-table-rule'></div>", unsafe_allow_html=True)
 
