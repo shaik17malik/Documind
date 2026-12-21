@@ -667,6 +667,72 @@ div[data-testid="stTextInput"] button svg {
     :root { --dm-muted: #40516A; --dm-subtle: #52647D; }
 }
 
+
+/* Final contrast override: typed values and tinted empty-state banners. */
+.stApp input,
+.stApp textarea,
+.stApp [data-baseweb="input"] input,
+.stApp [data-baseweb="textarea"] textarea,
+.stApp [data-testid="stTextInput"] input,
+.stApp [data-testid="stTextArea"] textarea {
+    color: #17243B !important;
+    -webkit-text-fill-color: #17243B !important;
+    opacity: 1 !important;
+    caret-color: #1D4ED8 !important;
+    background-color: #FFFFFF !important;
+}
+.stApp input::placeholder,
+.stApp textarea::placeholder,
+.stApp [data-baseweb="input"] input::placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
+}
+/* Keep password masked by default; its entered characters remain high-contrast. */
+.stApp input[type="password"] {
+    color: #17243B !important;
+    -webkit-text-fill-color: #17243B !important;
+    letter-spacing: 0.12em;
+}
+/* Empty-state / status banners: dark text on pale backgrounds, never green-on-green. */
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stAlert"] > div,
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stAlert"] span,
+.stApp [data-testid="stAlert"] strong,
+.stApp [data-testid="stAlert"] li {
+    color: #17324D !important;
+    opacity: 1 !important;
+}
+.stApp [data-testid="stAlert"][kind="success"],
+.stApp [data-testid="stAlert"][kind="info"] {
+    background: #F0F7FF !important;
+    border: 1px solid #BFD5F5 !important;
+}
+.stApp .dm-empty-state,
+.stApp .dm-empty-state *,
+.stApp .dm-status-text,
+.stApp .dm-status-text *,
+.stApp [class*="empty-state"],
+.stApp [class*="empty-state"] *,
+.stApp [class*="status"],
+.stApp [class*="status"] * {
+    color: #26364D !important;
+    opacity: 1 !important;
+}
+.stApp [style*="background:#ECFDF5"],
+.stApp [style*="background: #ECFDF5"],
+.stApp [style*="background-color:#ECFDF5"],
+.stApp [style*="background-color: #ECFDF5"] {
+    color: #17324D !important;
+}
+.stApp [style*="background:#ECFDF5"] *,
+.stApp [style*="background: #ECFDF5"] *,
+.stApp [style*="background-color:#ECFDF5"] *,
+.stApp [style*="background-color: #ECFDF5"] * {
+    color: #17324D !important;
+}
+
 </style>
 """
 
